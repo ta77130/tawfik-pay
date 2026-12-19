@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tawfik Pay - Stellar Wallet</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/11.2.2/stellar-sdk.min.js"></script>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}
+.card{background:#1e293b;padding:20px;border-radius:15px;max-width:450px;margin:auto}
+input{width:90%;padding:12px;margin:8px;border-radius:8px;border:none}
+button{background:#f59e0b;color:black;padding:12px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin:5px}
+#result{background:#0f172a;padding:10px;border-radius:8px;word-break:break-all;text-align:left;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💰 Tawfik Pay</h1>
+<p>Simple Stellar Payment Wallet - Testnet</p>
+<button onclick="createWallet()">Create New Wallet</button>
+<input id="publicKey" placeholder="Your Public Key (G...)">
+<input id="dest" placeholder="Destination Public Key (G...)">
+<input id="amount" placeholder="Amount XLM" type="number">
+<button onclick="checkBalance()">Check Balance</button>
+<button onclick="sendPayment()">Send XLM</button>
+<div id="result">Ready...</div>
+</div>
+<script>
+const server = new StellarSdk.Horizon.Server('https://horizon-testnet.stellar.org');
+let keypair = null;
+async function createWallet(){
+  keypair = StellarSdk.Keypair.random();
+  document.getElementById('publicKey').value = keypair.publicKey();
+  document.getElementById('result').innerHTML = 'New Wallet Created<br>Public: '+keypair.publicKey()+'<br>Secret: '+keypair.secret()+'<br><b>Save your secret!</b><br>Funding...';
+  try{
+    await fetch('https://friendbot.stellar.org/?addr='+keypair.publicKey());
+    document.getElementById('result').inner
